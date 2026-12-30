@@ -5,7 +5,7 @@
 <title>William Valentim | Analista de Negócios e Dados</title>
 <meta name="description" content="Analista de Negócios e Dados. Projetos, trajetória e contato.">
 <meta property="og:title" content="William Valentim, Analista de Negócios e Dados">
-<meta property="og:description" content="Transformo controles manuais em dados confiáveis para decidir.">
+<meta property="og:description" content="Do controle manual ao dado confiável: Power BI, automação e processos.">
 <meta property="og:type" content="website">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
@@ -51,7 +51,10 @@ summary::after{content:"+";grid-column:3;grid-row:1/3;color:var(--blue);font-siz
 @media(hover:hover){summary:hover{padding-left:10px}summary:hover h3{color:var(--blue)}}
 .c{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px;padding-block:4px 36px;font-size:16px}
 .c h4{font-size:16px;font-weight:600;margin-bottom:4px}.c ul{padding-left:18px}.c .m{grid-column:1/-1}
-.th{display:block;border-radius:10px;overflow:hidden;border:1px solid var(--line);transition:border-color .15s}.th:hover{border-color:var(--blue)}.th img{display:block;width:100%;height:auto}.rs{align-self:center;display:grid;gap:12px}
+.th{display:block;border-radius:10px;overflow:hidden;border:1px solid var(--line);transition:border-color .25s,box-shadow .25s}.th img{display:block;width:100%;height:auto;transition:transform .45s cubic-bezier(.2,.7,.3,1)}
+@media (hover:hover){.th:hover,.c:has(.mais:hover) .th{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}.th:hover img,.c:has(.mais:hover) .th img{transform:scale(1.04)}}
+.th:active,.c:has(.mais:active) .th,.c:has(.mais:focus-visible) .th{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}.th:active img,.c:has(.mais:active) .th img,.c:has(.mais:focus-visible) .th img{transform:scale(1.04)}
+.rs{align-self:center;display:grid;gap:12px}
 @media(min-width:701px){.c{padding-left:56px}}@media(max-width:700px){summary{column-gap:14px}.c{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="w" id="projetos"><h2>Projetos</h2>
@@ -625,6 +628,14 @@ document.querySelectorAll('#site section>h2,#site details,#site .l>div,#site foo
 // o traco sob o titulo de cada projeto se desenha quando o titulo aparece
 const traco=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){traco.unobserve(e.target);if(!calmo.matches)e.target.animate([{backgroundSize:'0% 2px'},{backgroundSize:'100% 2px'}],{duration:900,delay:250,easing:'cubic-bezier(.2,.7,.3,1)',fill:'backwards'})}},{threshold:1});
 document.querySelectorAll('#site summary h3').forEach(x=>traco.observe(x));
+// as barras dos paineis crescem so na primeira vez que cada uma aparece; ao filtrar, nao se repetem. Os numeros nunca somem
+const vistas=new Set(),nome=x=>[x.closest('#view,#l-view').id,x.parentElement.querySelector('h3')?.textContent,x.firstElementChild.textContent].join('|');
+const crescer=x=>{const k=nome(x);if(vistas.has(k))return;vistas.add(k);if(!calmo.matches)x.querySelector('.b').animate([{transform:'scaleX(0)',transformOrigin:'0 50%'},{transform:'none',transformOrigin:'0 50%'}],{duration:800,delay:120,easing:'cubic-bezier(.2,.7,.3,1)',fill:'backwards'})};
+const linhas=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){linhas.unobserve(e.target);crescer(e.target)}});
+const olhar=()=>{linhas.disconnect();document.querySelectorAll('#view .r,#l-view .r').forEach(x=>{const q=x.getBoundingClientRect();if(q.height&&q.bottom>0&&q.top<innerHeight)crescer(x);else if(!vistas.has(nome(x)))linhas.observe(x)})};
+const troca=new MutationObserver(olhar);for(const i of ['view','l-view'])troca.observe(document.getElementById(i),{childList:true});olhar();
+// no iPhone o estado de toque (:active) so vale com um ouvinte de toque
+document.addEventListener('touchstart',()=>{},{passive:true});
 calmo.addEventListener('change',()=>{bar.hidden=calmo.matches});
 }
 }</script>
