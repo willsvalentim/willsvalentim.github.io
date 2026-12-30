@@ -76,10 +76,10 @@ nav b,.topo a b{font:500 16px "Geist Mono",ui-monospace,monospace;color:var(--bl
 .tx{flex:1;display:flex;flex-direction:column;align-items:flex-start;padding:20px 20px 12px}
 .pc{display:flex;align-items:center;gap:11px}.pc svg{flex:none;width:28px;height:28px;fill:none;stroke:var(--blue);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .pj h3{font-size:20px;padding-bottom:5px;background:linear-gradient(90deg,var(--blue),#ff990033) 0 100%/100% 2px no-repeat}
-.pj .rz{margin-top:14px;font-weight:500;line-height:1.45;font-size:16px}.pj .ds{margin-top:10px;color:var(--mut);font-size:16px;line-height:1.5}.pj .chs{margin-top:16px}
-.pj .mais{margin-top:auto;padding-top:10px;line-height:1.35;font-size:16px}.mais::after{content:"";position:absolute;inset:0;border-radius:13px}.mais:focus-visible{outline:0}.mais:focus-visible::after{outline:2px solid var(--blue);outline-offset:-3px}
-@media(hover:hover){.pj:hover{border-color:var(--blue);transform:translateY(-4px)}.pj:hover .th img{transform:scale(1.04)}}
-.pj:active,.pj:focus-within{border-color:var(--blue)}.pj:active .th img{transform:scale(1.04)}
+.pj .rz{margin-top:14px;font-weight:500;line-height:1.45;font-size:16px}.pj .chs{margin-top:16px}
+.pj .mais{margin-top:auto;padding-top:14px;gap:9px;font-size:16px;text-decoration:none}.se{display:inline-flex;transition:transform .2s}.se svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.mais::after{content:"";position:absolute;inset:0;border-radius:13px}.mais:focus-visible{outline:0}.mais:focus-visible::after{outline:2px solid var(--blue);outline-offset:-3px}
+@media(hover:hover){.pj:hover{border-color:var(--blue);transform:translateY(-4px)}.pj:hover .th img{transform:scale(1.04)}.pj:hover .se{transform:translateX(5px)}}
+.pj:active,.pj:focus-within{border-color:var(--blue)}.pj:active .se,.pj:focus-within .se{transform:translateX(5px)}.pj:active .th img{transform:scale(1.04)}
 @media(max-width:1079px){.pjs{grid-template-columns:minmax(0,1fr)}}
 @media(min-width:641px) and (max-width:1079px){.pj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.150fr)}.th{border:1px solid var(--line);border-radius:8px;align-self:start;margin:20px 0 20px 20px}}
 @media(max-width:640px){.pjs{gap:16px}.tx{padding:16px 16px 8px}.pc{gap:9px}.pc svg{width:25px;height:25px}.pj h3{font-size:clamp(15px,5vw,20px)}.pj .chs{margin-top:12px}}
@@ -87,16 +87,13 @@ nav b,.topo a b{font:500 16px "Geist Mono",ui-monospace,monospace;color:var(--bl
 <section id="projetos"><div class="wt"><h2>Projetos</h2><div class="pjs">
 <article class="pj cd"><div class="th"><img src="gestao-de-ativos.jpg" width="1200" height="750" alt=""></div><div class="tx"><div class="pc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.5l4.5 2.5v5L12 17.5 7.500 15v-5zM7.500 10l4.500 2.500 4.500-2.500M12 12.500v5M3 7V4a1 1 0 0 1 1-1h3M17 3h3a1 1 0 0 1 1 1v3M21 17v3a1 1 0 0 1-1 1h-3M7 21H4a1 1 0 0 1-1-1v-3"/></svg><h3>Gestão de ativos agrícolas</h3></div>
 <p class="rz">Mais que triplicou o número de ativos controlados, em mais de 20 unidades produtoras</p>
-<p class="ds">Projeto na Raízen que levou o inventário de equipamentos agrícolas do papel para um aplicativo em campo, com um painel no Power BI para acompanhar tudo.</p>
-<ul class="chs"><li>Power BI</li><li>Checklist Fácil</li></ul><a class="mais" href="#gestao-de-ativos">Ver o projeto completo, com painel de demonstração</a></div></article>
+<ul class="chs"><li>Power BI</li><li>Checklist Fácil</li></ul><a class="mais" href="#gestao-de-ativos" aria-label="Ver projeto: Gestão de ativos agrícolas">Ver projeto<span class="se" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span></a></div></article>
 <article class="pj cd"><div class="th"><img src="gestao-de-licencas.jpg" width="1200" height="750" alt=""></div><div class="tx"><div class="pc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h7M3 10h17M8 3v4M15 3v4"/><circle cx="17.500" cy="17.500" r="4"/><path d="M17.500 15.500v2l1.300 1"/></svg><h3>Gestão de licenças</h3></div>
 <p class="rz">Do controle em Excel a um painel com alertas automáticos de vencimento</p>
-<p class="ds">Projeto na Raízen que reuniu as licenças de sinal das máquinas agrícolas em uma lista única, com painel e avisos por <span style="white-space:nowrap">e-mail</span> e Teams.</p>
-<ul class="chs"><li>SharePoint</li><li>Power BI</li><li>Power Automate</li></ul><a class="mais" href="#gestao-de-licencas">Ver o projeto completo, com painel de demonstração</a></div></article>
+<ul class="chs"><li>SharePoint</li><li>Power BI</li><li>Power Automate</li></ul><a class="mais" href="#gestao-de-licencas" aria-label="Ver projeto: Gestão de licenças">Ver projeto<span class="se" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span></a></div></article>
 <article class="pj cd"><div class="th"><img src="processo-de-ativos.jpg" width="1200" height="750" alt=""></div><div class="tx"><div class="pc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.500" y="9" width="6" height="6" rx="1"/><rect x="15.500" y="3" width="6" height="6" rx="1"/><rect x="15.500" y="15" width="6" height="6" rx="1"/><path d="M8.500 12H12M15.500 6H13a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h2.500"/></svg><h3>Redesenho do processo</h3></div>
 <p class="rz">O procedimento de gestão de ativos, reescrito para a chegada do app em campo</p>
-<p class="ds">Projeto na Raízen que definiu, em procedimento oficial, quem instala, retira, transfere e conserta cada equipamento agrícola, e quem responde por ele.</p>
-<ul class="chs"><li>Bizagi</li><li>ServiceNow</li><li>Power BI</li></ul><a class="mais" href="#processo-de-ativos">Ver o projeto completo, com o fluxo de cada situação</a></div></article>
+<ul class="chs"><li>Bizagi</li><li>ServiceNow</li><li>Power BI</li></ul><a class="mais" href="#processo-de-ativos" aria-label="Ver projeto: Redesenho do processo">Ver projeto<span class="se" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span></a></div></article>
 </div></div></section>
 <style>
 .co{display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr);gap:20px 40px}.co+.co{margin-top:40px}
