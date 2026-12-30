@@ -37,7 +37,9 @@ nav b,.topo a b{font:500 16px "Geist Mono",ui-monospace,monospace;color:var(--bl
 .js.on .bg i:nth-child(1){transform:translateY(7px) rotate(45deg)}.js.on .bg i:nth-child(2){opacity:0}.js.on .bg i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 .js .lk{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:#0e1726;border-block:1px solid var(--line);padding:6px max(4vw,20px) 12px}.js.on .lk{display:flex}.js .lk a{font-size:17px;min-height:48px;color:var(--ink)}}
 .hi{padding-block:clamp(36px,6vw,84px) clamp(40px,6vw,72px)}
-.hi img{display:block;width:clamp(104px,12vw,148px);height:auto;border-radius:50%;border:3px solid var(--blue)}
+.ft{display:block;position:relative;width:clamp(108px,12vw,152px);padding:6px}.ft img{display:block;width:100%;height:auto;border-radius:50%}
+.ft::before{content:"";position:absolute;inset:0;border-radius:50%;-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2.500px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 2.500px),#000 calc(100% - 2px))}
+.ft::before{background:conic-gradient(from 135deg,var(--blue),#46557c 30%,#46557c 70%,var(--blue));opacity:.75}
 .hi .rl{color:var(--blue);font:500 clamp(15px,1.6vw,17px)/1.4 "Geist Mono",ui-monospace,monospace;margin-top:14px}
 .hi .fr{text-wrap:balance;font-size:clamp(21px,2.7vw,30px);font-weight:600;line-height:1.25;letter-spacing:-.015em;margin-top:22px}
 .hi h1{font-size:clamp(34px,4.4vw + 22px,82px);font-weight:700;line-height:1.05;letter-spacing:-.035em;margin-top:26px}
@@ -60,7 +62,7 @@ nav b,.topo a b{font:500 16px "Geist Mono",ui-monospace,monospace;color:var(--bl
 </style>
 <div class="topo"><nav class="wt" aria-label="Principal"><b><a href="#inicio">William Valentim</a></b><button type="button" class="bg" id="menu" aria-expanded="false" aria-controls="lk" aria-label="Abrir menu"><i></i><i></i><i></i></button><div class="lk" id="lk"><a href="#projetos">Projetos</a><a href="#trajetoria">Trajetória</a><a href="#competencias">Competências</a><a href="#formacao">Formação</a><a href="#contato">Contato</a></div></nav></div>
 <header class="wt hi" id="inicio">
-<img src="foto.jpg" width="760" height="760" alt="Foto de William Valentim">
+<span class="ft"><img src="foto.jpg" width="760" height="760" alt="Foto de William Valentim"></span>
 <h1>William Valentim</h1>
 <p class="rl">Analista de Negócios e Dados</p>
 <p class="fr">Do controle manual ao dado confiável</p>
