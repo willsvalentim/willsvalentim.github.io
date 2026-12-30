@@ -607,5 +607,21 @@ const rota=foco=>{const c=PG[location.hash];site.hidden=!!c;caso.hidden=!c;for(c
 if(c){scrollTo({top:0,behavior:'instant'});if(foco)document.getElementById(c[1]).focus({preventScroll:true})}
 else if(foco&&location.hash.length>1)document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'})};
 addEventListener('hashchange',()=>rota(true));rota(false)}</script>
+<style>#prog{position:fixed;inset:0 0 auto;height:3px;z-index:20;background:var(--blue);transform:scaleX(0);transform-origin:0 0;pointer-events:none}@media print{#prog{display:none}}</style>
+<script>{
+// efeitos de rolagem: nada fica escondido no CSS, entao sem suporte ou com animacoes reduzidas a pagina aparece normal
+const calmo=matchMedia('(prefers-reduced-motion:reduce)');
+if(!calmo.matches&&'IntersectionObserver' in window&&Element.prototype.animate){
+const raiz=document.documentElement,bar=document.createElement('div');bar.id='prog';bar.setAttribute('aria-hidden','true');document.body.append(bar);
+let ped=0;const medir=()=>{ped=0;const m=raiz.scrollHeight-innerHeight;bar.style.transform=`scaleX(${m>0?Math.min(1,Math.max(0,scrollY/m)):0})`},pedir=()=>{ped||=requestAnimationFrame(medir)};
+addEventListener('scroll',pedir,{passive:true});addEventListener('resize',pedir);addEventListener('hashchange',pedir);
+const olho=new IntersectionObserver(es=>{let i=0;for(const e of es){if(!e.isIntersecting)continue;olho.unobserve(e.target);
+ // so anima o que entra por baixo depois que a pessoa comecou a rolar
+ if(calmo.matches||scrollY<5||e.boundingClientRect.top<innerHeight*.5)continue;
+ e.target.animate([{opacity:0,transform:'translateY(22px)'},{opacity:1,transform:'none'}],{duration:520,delay:Math.min(i++,3)*70,easing:'cubic-bezier(.2,.7,.3,1)',fill:'backwards'})}});
+document.querySelectorAll('#site section>h2,#site details,#site .l>div,#site footer>*,#caso section .in>:not(.q),#caso .q>div').forEach(x=>olho.observe(x));
+calmo.addEventListener('change',()=>{bar.hidden=calmo.matches});
+}
+}</script>
 </body>
 </html>
